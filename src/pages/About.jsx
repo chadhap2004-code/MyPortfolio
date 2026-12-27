@@ -18,6 +18,10 @@ export default function About() {
             and it’s what I want to keep doing.
           </p>
           <p>
+            Right now I’m learning about agentic AI. I’ve also started learning one small AI
+            concept every day.
+          </p>
+          <p>
             I learn by building. When I started React I made one small project a day, one
             concept at a time, until it stuck.
           </p>
