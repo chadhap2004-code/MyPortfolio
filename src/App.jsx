@@ -1,13 +1,9 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { links } from './data/content.js'
-import Home from './pages/Home.jsx'
-import Projects from './pages/Projects.jsx'
+import Scroll from './pages/Scroll.jsx'
 import Project from './pages/Project.jsx'
-import Writing from './pages/Writing.jsx'
 import Post from './pages/Post.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
 
 const pages = [
   ['/', 'Home'],
@@ -28,10 +24,11 @@ function NotFound() {
 
 export default function App() {
   const { pathname } = useLocation()
+  const isMain = pages.some(([path]) => path === pathname)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (!isMain) window.scrollTo(0, 0)
+  }, [pathname, isMain])
 
   return (
     <>
@@ -42,16 +39,13 @@ export default function App() {
         ))}
       </nav>
       <main id="main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<Project />} />
-          <Route path="/writing" element={<Writing />} />
-          <Route path="/writing/:slug" element={<Post />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        {isMain ? <Scroll /> : (
+          <Routes>
+            <Route path="/projects/:slug" element={<Project />} />
+            <Route path="/writing/:slug" element={<Post />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        )}
       </main>
       <footer className="footer">
         <span>Palak Chadha, {new Date().getFullYear()}</span>

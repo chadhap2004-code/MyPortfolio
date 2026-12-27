@@ -10,7 +10,7 @@ export default function Projects() {
 
   return (
     <div className="page">
-      <h1>Projects</h1>
+      <h2 className="title">Projects</h2>
       <div className="choices" role="group" aria-label="Filter by technology">
         <button aria-pressed={!tech} onClick={() => setTech(null)}>Everything</button>
         {techs.map((t) => (

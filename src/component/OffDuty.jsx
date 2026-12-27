@@ -3,7 +3,7 @@ import { funFacts, links, reels } from '../data/content.js'
 export default function OffDuty() {
   return (
     <section className="page offduty">
-      <h2>When I’m not coding</h2>
+      <h3 className="sub">When I’m not coding</h3>
       <div className="split">
         <div>
           <p className="insta"><a href={links.instagram}>@palak_c26</a></p>

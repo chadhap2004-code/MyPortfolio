@@ -15,7 +15,7 @@ export default function Contact() {
 
   return (
     <div className="page">
-      <h1>Contact</h1>
+      <h2 className="title">Contact</h2>
       <p className="lead">Email is the best way to reach me.</p>
       <p className="email"><a href={`mailto:${links.email}`}>{links.email}</a></p>
       <div className="choices">

@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
-import photo from '../assets/palak.png'
 import { links, skills } from '../data/content.js'
 
 export default function About() {
   return (
     <div className="page">
-      <h1>About</h1>
+      <h2 className="title">About</h2>
       <div className="split">
         <div className="prose">
           <p>
@@ -25,26 +24,27 @@ export default function About() {
           <p>
             I also make content about student life
             on <a href={links.instagram}>Instagram</a>, where more than 9,000 people follow along.
+            And I’m a huge Bollywood fan.
           </p>
           <p><a href={links.resume}>Resume (PDF)</a></p>
         </div>
-        <img className="photo" src={photo} width="357" height="310" alt="Palak outside a café in the evening" />
+        <div className="background">
+          <h3>Education</h3>
+          <dl className="facts">
+            <dt>Thapar Institute</dt>
+            <dd>B.E. in Computer Engineering, CGPA 8.68/10, expected June 2027</dd>
+            <dt>Bawa Lalvani Public School</dt>
+            <dd>Class XII, 94.17% (2023). Class X, 94.6% (2021)</dd>
+          </dl>
+
+          <h3>What I work with</h3>
+          <dl className="facts">
+            {skills.map(([name, items]) => (
+              <div key={name}><dt>{name}</dt><dd>{items}</dd></div>
+            ))}
+          </dl>
+        </div>
       </div>
-
-      <h2>Education</h2>
-      <dl className="facts">
-        <dt>Thapar Institute</dt>
-        <dd>B.E. in Computer Engineering, CGPA 8.68/10, expected June 2027</dd>
-        <dt>Bawa Lalvani Public School</dt>
-        <dd>Class XII, 94.17% (2023). Class X, 94.6% (2021)</dd>
-      </dl>
-
-      <h2>What I work with</h2>
-      <dl className="facts">
-        {skills.map(([name, items]) => (
-          <div key={name}><dt>{name}</dt><dd>{items}</dd></div>
-        ))}
-      </dl>
     </div>
   )
 }

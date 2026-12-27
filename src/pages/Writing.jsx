@@ -4,7 +4,7 @@ import { posts } from '../data/posts.js'
 export default function Writing() {
   return (
     <div className="page">
-      <h1>Writing</h1>
+      <h2 className="title">Writing</h2>
       <ul className="rows">
         {posts.map((p) => (
           <li key={p.slug}>
