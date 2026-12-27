@@ -126,6 +126,8 @@ pre { font: 0.9375rem/1.6 var(--mono); white-space: pre-wrap; margin: 0 0 1.5rem
 .reels { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .reels li { padding: 0.3rem 0; }
 .reels a { font-weight: 600; margin-right: 0.6rem; }
+.collab { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; max-width: 24rem; }
+.collab img { width: 120px; height: auto; flex: none; }
 .facts-list { border-top: 2px solid var(--ink); }
 .facts-list details { margin: 0; border-bottom: 1px solid var(--ink); }
 .facts-list summary { padding: 0.9rem 0; }

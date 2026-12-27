@@ -1,4 +1,5 @@
-import { funFacts, links, reels } from '../data/content.js'
+import fixsy from '../assets/fixsy.png'
+import { collab, funFacts, links, reels } from '../data/content.js'
 
 export default function OffDuty() {
   return (
@@ -16,6 +17,10 @@ export default function OffDuty() {
               <li key={url}><a href={url}>{title}</a> {likes}</li>
             ))}
           </ul>
+          <a className="collab" href={collab}>
+            <img src={fixsy} width="286" height="295" alt="Fixsy MagninFix, a round magnetic mount on a ring stand" />
+            <span>My collab with <b>Fixsy</b> for the MagninFix</span>
+          </a>
         </div>
         <div className="facts-list">
           {funFacts.map(([question, answer]) => (

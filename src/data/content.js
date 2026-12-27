@@ -21,12 +21,12 @@ export const projects = [
     favourite: true,
     body: [
       'This is my favourite project, because it’s the one that pulled me towards AI and ML. I started reading about retrieval because the project needed it, and kept reading because I was enjoying it.',
-      'Clinical questions are sensitive, so this system runs fully offline. It answers from NCCN, ESMO and ASCO guidelines and clinical trials. I worked on it as part of a team, and redesigned the web interface.',
-      'Retrieval combines MedCPT, which matches on meaning, with BM25, which matches on exact words. We tested it over 1,163 chunks of text using 109 questions with hand-checked answers.',
-      'We also benchmarked four language models on whether they stick to the sources. The one we deployed made no fabricated claims across the 109 questions, and refused all 12 questions that sounded relevant but weren’t covered by the documents.',
-      'The surprise was that general-purpose models beat the medical fine-tuned ones in our setup, for both answering and reranking.',
+      'Clinical questions are sensitive, so this system runs fully offline. It answers from NCCN, ESMO and ASCO guidelines and clinical trials. I redesigned the web interface.',
+      'Retrieval combines MedCPT, which matches on meaning, with BM25, which matches on exact words. It was tested over 1,163 chunks of text using 109 questions with hand-checked answers.',
+      'Four language models were benchmarked on whether they stick to the sources. The deployed one made no fabricated claims across the 109 questions, and refused all 12 questions that sounded relevant but weren’t covered by the documents.',
+      'The surprise was that general-purpose models beat the medical fine-tuned ones in this setup, for both answering and reranking.',
       'Some fixes caused new problems. Reranking improved the results overall, but on one question it pushed the right passage out of the top five, so the system said it didn’t know. Now the top results from the first search are kept as a safety net.',
-      'We also tried a vision model to describe the charts in the papers. It made things up, so we left its captions out.',
+      'A vision model was supposed to describe the charts in the papers. It made things up, so its captions were left out.',
     ],
   },
   {
@@ -84,8 +84,9 @@ export const funFacts = [
 export const reels = [
   ['“Tag that KFC-paglu”', '19K likes', 'https://www.instagram.com/reel/DXENJdQERub/'],
   ['Another relatable one', '6.3K likes', 'https://www.instagram.com/reel/DR6PGttEW_4/'],
-  ['A collab I did', '', 'https://www.instagram.com/reel/DZMcEX2BhnQ/'],
 ]
+
+export const collab = 'https://www.instagram.com/reel/DZMcEX2BhnQ/'
 
 export const practice = [
   ['Todo list', 'lists and keys'],

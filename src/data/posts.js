@@ -18,7 +18,7 @@ The key insight I'd share: don't rush to the next concept before building someth
     title: `BioBERT for Medical Triage — What I Built`,
     readTime: `5 min read`,
     excerpt: `How I fine-tuned a BioBERT model for medical symptom classification.`,
-    body: `BioBERT is BERT pretrained on biomedical text — PubMed abstracts and PMC full-text articles. The idea was to fine-tune it for a downstream classification task: given a patient symptom description, predict the triage priority.
+    body: `BioBERT is BERT pretrained on biomedical text — PubMed abstracts and PMC full-text articles. The idea was to fine-tune it for a downstream classification task: given a patient symptom description, predict which of 10 medical specialties it belongs to.
 
 I started with a BiLSTM + GloVe baseline to have something to compare against. The baseline achieved decent accuracy but struggled with medical terminology and context.
 
