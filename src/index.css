@@ -1,5 +1,6 @@
-/* Colours come from the photo: black sweatshirt, pink lettering, café plant. */
+/* Colours come from the photo: café wall, black sweatshirt, pink lettering, plant. */
 :root {
+  --beige: #eadfce;
   --pink: #f8ccd7;
   --pink-deep: #f0a9bb;
   --paper: #fff8f6;
@@ -19,7 +20,7 @@
 
 body {
   margin: 0;
-  background: var(--pink);
+  background: var(--beige);
   color: var(--ink);
   font: 400 1.0625rem/1.55 'Archivo Variable', Arial, sans-serif;
 }
@@ -41,7 +42,7 @@ p { margin: 0 0 1rem; }
 .skip:focus { left: 8px; top: 8px; background: var(--ink); color: var(--pink); padding: 8px 12px; z-index: 2; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.nav { display: flex; align-items: center; gap: clamp(0.6rem, 4.5vw, 1.5rem); height: var(--nav); padding: 0 var(--gutter); position: sticky; top: 0; z-index: 1; background: var(--pink); }
+.nav { display: flex; align-items: center; gap: clamp(0.6rem, 4.5vw, 1.5rem); height: var(--nav); padding: 0 var(--gutter); position: sticky; top: 0; z-index: 1; background: var(--beige); }
 /* The menu takes the colour of the page you are on */
 .nav { transition: background 0.35s, color 0.35s; }
 .nav[data-page='/projects'], .nav[data-page='/about'] { background: var(--paper); }
@@ -61,7 +62,7 @@ p { margin: 0 0 1rem; }
   position: sticky; top: min(var(--nav), calc(100svh - var(--height, 0px)));
   min-height: calc(100svh - var(--nav));
   display: flex; flex-direction: column;
-  background: var(--pink);
+  background: var(--beige);
 }
 .sheet::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
