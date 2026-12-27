@@ -1,0 +1,31 @@
+import { funFacts, links, reels } from '../data/content.js'
+
+export default function OffDuty() {
+  return (
+    <section className="page offduty">
+      <h2>When I’m not coding</h2>
+      <div className="split">
+        <div>
+          <p className="insta"><a href={links.instagram}>@palak_c26</a></p>
+          <p>
+            I make Instagram reels about student life, and more than 9,000 people
+            follow along. The ones that take off are usually the relatable ones.
+          </p>
+          <ul className="reels">
+            {reels.map(([title, likes, url]) => (
+              <li key={url}><a href={url}>{title}</a> {likes}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="facts-list">
+          {funFacts.map(([question, answer]) => (
+            <details key={question} name="fun-facts">
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

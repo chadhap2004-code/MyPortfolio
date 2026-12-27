@@ -1,61 +1,50 @@
-import { Link } from 'react-router-dom';
-import { SKILLS } from '../data/data';
+import { Link } from 'react-router-dom'
+import photo from '../assets/palak.png'
+import { links, skills } from '../data/content.js'
 
-function About() {
+export default function About() {
   return (
-    <div className="page-content about-page">
-
-      <div className="about-hero">
-        <div className="about-avatar">P</div>
-        <div>
-          <h1 className="page-title">Palak Chadha</h1>
-          <p className="page-sub">Computer Engineering · Thapar University · Batch 2027</p>
+    <div className="page">
+      <h1>About</h1>
+      <div className="split">
+        <div className="prose">
+          <p>
+            I’m from Kapurthala and study computer engineering at Thapar Institute in Patiala.
+            Most of my projects are about language: searching medical papers, sorting symptoms,
+            turning questions into SQL.
+          </p>
+          <p>
+            The one that changed my direction was <Link to="/projects/offgrid-onco">OffGrid Onco</Link>,
+            a search tool for cancer research. Working on it is when I started enjoying AI and ML,
+            and it’s what I want to keep doing.
+          </p>
+          <p>
+            I learn by building. When I started React I made one small project a day, one
+            concept at a time, until it stuck.
+          </p>
+          <p>
+            I also make content about student life
+            on <a href={links.instagram}>Instagram</a>, where more than 9,000 people follow along.
+          </p>
+          <p><a href={links.resume}>Resume (PDF)</a></p>
         </div>
+        <img className="photo" src={photo} width="357" height="310" alt="Palak outside a café in the evening" />
       </div>
 
-      <section className="about-section">
-        <h2>About me</h2>
-        <p>
-          I'm a CE student building frontend and ML projects while preparing for campus placements.
-          My work spans NLP models (BioBERT for medical triage), React applications,
-          and content creation on Instagram where I share student lifestyle and tech content.
-        </p>
-        <p>
-          I learn best by building — my 30-day React series is a example of how I approach
-          new technologies: one concept, one project, every day until it sticks.
-        </p>
-      </section>
+      <h2>Education</h2>
+      <dl className="facts">
+        <dt>Thapar Institute</dt>
+        <dd>B.E. in Computer Engineering, CGPA 8.68/10, expected June 2027</dd>
+        <dt>Bawa Lalvani Public School</dt>
+        <dd>Class XII, 94.17% (2023). Class X, 94.6% (2021)</dd>
+      </dl>
 
-      <section className="about-section">
-        <h2>Skills</h2>
-        <div className="skills-grid">
-          {SKILLS.map(group => (
-            <div key={group.category} className="skill-group">
-              <h3>{group.category}</h3>
-              <div className="chips">
-                {group.items.map(item => (
-                  <span key={item} className="stack-chip">{item}</span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="about-section">
-        <h2>Currently</h2>
-        <ul className="currently-list">
-          <li>Completing 30 Days of React</li>
-          <li>Building RAG capstone project</li>
-          <li>Preparing for campus placements 2027</li>
-          <li>Growing Instagram to 15K followers</li>
-        </ul>
-      </section>
-
-      <Link to="/contact" className="btn primary">Get in touch →</Link>
-
+      <h2>What I work with</h2>
+      <dl className="facts">
+        {skills.map(([name, items]) => (
+          <div key={name}><dt>{name}</dt><dd>{items}</dd></div>
+        ))}
+      </dl>
     </div>
-  );
+  )
 }
-
-export default About;

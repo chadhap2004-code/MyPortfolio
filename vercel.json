@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/blog", "destination": "/writing" },
+    { "source": "/blog/:slug", "destination": "/writing/:slug" },
+    { "source": "/projects/1", "destination": "/projects/medical-triage" }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

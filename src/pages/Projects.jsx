@@ -1,49 +1,30 @@
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import { PROJECTS } from "../data/data";
+import { useState } from 'react'
+import { practice, projects } from '../data/content.js'
+import ProjectList from '../component/ProjectList.jsx'
 
-const ALL_TAGS = ['All' , ...new Set(PROJECTS.map(p => p.tag))];
+const techs = [...new Set(projects.flatMap((p) => p.stack))]
 
-function Projects(){
-    const [activeTag , setActiveTag] = useState('All');
+export default function Projects() {
+  const [tech, setTech] = useState(null)
+  const shown = tech ? projects.filter((p) => p.stack.includes(tech)) : projects
 
-    const filtered = activeTag === 'All' ? PROJECTS : PROJECTS.filter(p => p.tag === activeTag);
+  return (
+    <div className="page">
+      <h1>Projects</h1>
+      <div className="choices" role="group" aria-label="Filter by technology">
+        <button aria-pressed={!tech} onClick={() => setTech(null)}>Everything</button>
+        {techs.map((t) => (
+          <button key={t} aria-pressed={t === tech} onClick={() => setTech(t === tech ? null : t)}>{t}</button>
+        ))}
+      </div>
+      <ProjectList items={shown} />
 
-    return(
-        <div className="page-content">
-            <div className="page-header">
-                <h1 className="page-title">Projects</h1>
-                <p className="page-sub">ML model , React Apps , and more</p>
-            </div>
-            <div className="filter-row">
-                {ALL_TAGS.map(tag => (
-                <button key ={tag} className={`filter-btn ${activeTag === tag ? 'active' : ''}`}  onClick={() => setActiveTag(tag)}>
-                    {tag}
-                </button>
-                ))}
-            </div>
-
-            <div className="projects-grid">
-                {filtered.map(p => (
-                    <Link key={p.id} to={`/projects/${p.id}`} className="project-card">
-                        <div className="card-top">
-                            <span className="tag">{p.tag}</span>
-                            
-                        </div>
-
-                        <h3 className="card-title">{p.title}</h3>
-                        <p className="card-desc">{p.shortDesc}</p>
-                        <div className="stack-row">
-                            {p.stack.map(s => (
-                                <span key = {s} className="stack-chip">{s}</span>
-                            ))}
-                        </div>
-                    </Link>
-                ))}
-            </div>
-        </div>
-    );
-
+      <details>
+        <summary>Small React exercises from when I was learning</summary>
+        <ul className="practice">
+          {practice.map(([name, topic]) => <li key={name}>{name} <span>{topic}</span></li>)}
+        </ul>
+      </details>
+    </div>
+  )
 }
-
-export default Projects;

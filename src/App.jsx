@@ -1,35 +1,65 @@
-import Layout from "./componenets/Layout"
-import Home from "./pages/Home"
-import Projects from "./pages/Projects"
-import ProjectDetail from "./pages/ProjectDetail"
-import Blog from "./pages/Blog"
-import BlogPost from "./pages/BlogPost"
-import About from "./pages/About"
-import Contact from "./pages/Contact"
-import NotFound from "./pages/NotFound"
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { useEffect } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { links } from './data/content.js'
+import Home from './pages/Home.jsx'
+import Projects from './pages/Projects.jsx'
+import Project from './pages/Project.jsx'
+import Writing from './pages/Writing.jsx'
+import Post from './pages/Post.jsx'
+import About from './pages/About.jsx'
+import Contact from './pages/Contact.jsx'
 
+const pages = [
+  ['/', 'Home'],
+  ['/projects', 'Projects'],
+  ['/writing', 'Writing'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
+]
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    errorElement: <NotFound />,
-    children: [
-      { index: true,           element: <Home /> },
-      { path: 'projects',      element: <Projects /> },
-      { path: 'projects/:id',  element: <ProjectDetail /> },
-      { path: 'blog',          element: <Blog /> },
-      { path: 'blog/:slug',    element: <BlogPost /> },
-      { path: 'about',         element: <About /> },
-      { path: 'contact',       element: <Contact /> },
-    ],
-  },
-]);
-
-function App() {
-  return <RouterProvider router={router} />;
+function NotFound() {
+  return (
+    <div className="page">
+      <h1>Nothing here</h1>
+      <p>That page doesn’t exist. <Link to="/">Go to the home page</Link>.</p>
+    </div>
+  )
 }
 
+export default function App() {
+  const { pathname } = useLocation()
 
-export default App;
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <nav className="nav" aria-label="Main">
+        {pages.map(([to, label]) => (
+          <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>
+        ))}
+      </nav>
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<Project />} />
+          <Route path="/writing" element={<Writing />} />
+          <Route path="/writing/:slug" element={<Post />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <footer className="footer">
+        <span>Palak Chadha, {new Date().getFullYear()}</span>
+        <a href={links.github}>GitHub</a>
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href={links.instagram}>Instagram</a>
+        <a href={`mailto:${links.email}`}>Email</a>
+      </footer>
+    </>
+  )
+}

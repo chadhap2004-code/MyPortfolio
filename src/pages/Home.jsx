@@ -1,64 +1,36 @@
-import { PROJECTS } from "../data/data";
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom'
+import photo from '../assets/palak.png'
+import { links, projects } from '../data/content.js'
+import AskTable from '../component/AskTable.jsx'
+import OffDuty from '../component/OffDuty.jsx'
+import ProjectList from '../component/ProjectList.jsx'
 
-function Home(){
-    const featuredProjects = PROJECTS.slice(0,3);
-
-    return(
-        <div className="home">
-            <section className="hero">
-                <div className="hero-tag">Computer Engineering · Thapar University · 2027</div>
-                <h1 className="hero-title">
-                     Hi, I'm <span className="accent">Palak Chadha</span>
-                </h1>
-        <p className="hero-sub">
-          Building frontend and ML projects. Interested in applied AI,
-          product development, and shipping things that work.
-        </p>  
-        <div className="hero-btns">
-          <Link to="/projects" className="btn primary">View Projects</Link>
-          <Link to="/contact"  className="btn secondary">Get in touch</Link>
-        </div>                      
-            </section>
-
-           <section className="stats-strip">
-            {[
-                {nums: '6+' , label:'Projects'},
-                {nums: '10k' , label: 'Instagram followers'},
-                {nums: '30'  ,label:'Day Of React'},
-                {nums:'2027' , label:'Graduating'},
-            ].map(s => (
-                <div key={s.label} className="stat-item">
-                    <span className="stat-num">{s.nums}</span>
-                    <span className="stat-label">{s.label}</span>
-                </div>
-            ))}
-            </section>  
-
-            <section className="section">
-                <div className="section-header">
-                    <h2 className="section-title">Featured Projects</h2>
-                     <Link to="/projects" className="see-all">See all →</Link>
-                </div>
-                <div className="projects-grid">
-                    {featuredProjects.map(p => (
-                        <Link key={p.id} to={`/projects/${p.id}`} className="project-card">
-                            <div className="card-top">
-                                <span className="tag">{p.tag}</span>
-                            </div>
-                            <h3 className="card-title">{p.title}</h3>
-                            <p className="card-desc">{p.shortDesc}</p>
-                            <div className="stack-row">
-                            {p.stack.slice(0,3).map(s => (
-                                <span key={s} className="stack-chip">{s}</span>
-                            ))}
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </section>
+export default function Home() {
+  return (
+    <>
+      <header className="hero">
+        <h1 className="name">Palak Chadha</h1>
+        <img src={photo} width="357" height="310" alt="Palak outside a café in the evening, wearing a black sweatshirt" />
+        <div className="intro">
+          <p>
+            I’m a computer engineering student at Thapar, graduating in 2027. I build search
+            and language tools, and I like finding out where they get things wrong.
+          </p>
+          <p>
+            <a href={links.resume}>Resume (PDF)</a>
+            <Link to="/contact">Contact</Link>
+          </p>
         </div>
-    );
-}
+      </header>
 
-export default Home;
+      <AskTable />
+
+      <section className="page">
+        <h2>Projects</h2>
+        <ProjectList items={projects} />
+      </section>
+
+      <OffDuty />
+    </>
+  )
+}
