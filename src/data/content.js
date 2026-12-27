@@ -88,6 +88,15 @@ export const reels = [
 
 export const collab = 'https://www.instagram.com/reel/DZMcEX2BhnQ/'
 
+// Shown in About (latest five) and on /learning (all), one per day in order. Add the next day at the end: ['Topic', 'What it is'].
+export const studying = [
+  ['Agentic AI', 'A model that doesn’t just answer. It plans steps, uses tools and checks what happened before the next step.'],
+  ['Multi-agent systems', 'Several agents with different jobs working on one task, for example one that researches and one that reviews.'],
+  ['MCP', 'Model Context Protocol: a standard way to connect AI apps to tools and data, so each connection isn’t built from scratch.'],
+  ['RAG', 'Retrieval-augmented generation: find the relevant text first, then let the model answer from it. OffGrid Onco works this way.'],
+  ['Graph RAG', 'RAG that also stores how things are connected, which helps when the answer is spread over several documents.'],
+]
+
 export const practice = [
   ['Todo list', 'lists and keys'],
   ['Lifecycle timer', 'useEffect and cleanup'],

@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { links } from './data/content.js'
 import Scroll from './pages/Scroll.jsx'
 import Project from './pages/Project.jsx'
+import Learning from './pages/Learning.jsx'
 import Post from './pages/Post.jsx'
 
 const pages = [
@@ -43,6 +44,7 @@ export default function App() {
           <Routes>
             <Route path="/projects/:slug" element={<Project />} />
             <Route path="/writing/:slug" element={<Post />} />
+            <Route path="/learning" element={<Learning />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         )}

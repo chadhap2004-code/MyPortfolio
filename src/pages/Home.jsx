@@ -12,6 +12,7 @@ export default function Home() {
           I’m a computer engineering student at Thapar, graduating in 2027. I build search
           and language tools, and I like finding out where they get things wrong.
         </p>
+        <p className="motto">Trying to be the best person I can, a little more every day.</p>
         <p>
           <a href={links.resume}>Resume (PDF)</a>
           <Link to="/contact">Contact</Link>
