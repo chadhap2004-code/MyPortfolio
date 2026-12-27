@@ -186,7 +186,12 @@ textarea.mono { font-family: var(--mono); }
 .days li { display: grid; grid-template-columns: 6rem 4fr 6fr; gap: 0.25rem 2rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--ink); }
 .days h2 { font-size: 1.75rem; line-height: 1.1; font-stretch: 88%; margin: 0; }
 .days p { margin: 0; }
-.motto { font-weight: 650; }
+.motto { margin-bottom: 1.25rem; }
+.motto button { display: grid; width: 100%; padding: 0; border: 0; font-size: 1.5rem; line-height: 1.25; }
+.motto button:hover { background: none; color: var(--leaf); }
+.motto button span { grid-area: 1 / 1; transition: font-weight 0.3s, font-stretch 0.3s; }
+.motto .ghost { visibility: hidden; }
+.motto p { font-size: 0.9375rem; margin: 0.35rem 0 0; }
 .background h3 { font-size: 1.25rem; margin: 2.5rem 0 1rem; }
 .background h3:first-child { margin-top: 0; }
 .background .facts { grid-template-columns: 9rem 1fr; }
