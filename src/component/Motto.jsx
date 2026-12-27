@@ -16,7 +16,7 @@ export default function Motto() {
 
   useEffect(() => {
     if (step === STEPS) return
-    const timer = setTimeout(() => setStep(step + 1), step === 0 ? 600 : 220)
+    const timer = setTimeout(() => setStep(step + 1), step === 0 ? 800 : 500)
     return () => clearTimeout(timer)
   }, [step])
 
