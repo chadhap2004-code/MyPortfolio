@@ -65,8 +65,9 @@ export default function Scroll() {
 
   useEffect(() => {
     const path = location.pathname
-    if (location.state?.fromScroll && current.current === path) return
     const firstLoad = current.current === null
+    // The visitor scrolled here, so the page is already in the right place.
+    if (location.state?.fromScroll && !firstLoad) return
     current.current = path
     const go = (behavior) => {
       const sheet = box.current?.querySelector(`[data-path="${path}"]`)

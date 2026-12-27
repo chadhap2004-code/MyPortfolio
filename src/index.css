@@ -1,7 +1,9 @@
 /* Colours come from the photo: black sweatshirt, pink lettering, café plant. */
 :root {
-  --pink: #f3d9de;
-  --pink-deep: #e6bcc5;
+  --pink: #f8ccd7;
+  --pink-deep: #f0a9bb;
+  --paper: #fff8f6;
+  --sage: #cfe0c6;
   --ink: #1b1518;
   --ink-soft: #5b4a50;
   --nav: 56px;
@@ -40,8 +42,15 @@ p { margin: 0 0 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .nav { display: flex; align-items: center; gap: clamp(0.6rem, 4.5vw, 1.5rem); height: var(--nav); padding: 0 var(--gutter); position: sticky; top: 0; z-index: 1; background: var(--pink); }
+/* The menu takes the colour of the page you are on */
+.nav { transition: background 0.35s, color 0.35s; }
+.nav[data-page='/projects'], .nav[data-page='/about'] { background: var(--paper); }
+.nav[data-page='/writing'] { background: var(--sage); }
+.nav[data-page='/contact'] { background: var(--ink); color: var(--pink); }
+.nav[data-page='/contact'] a:hover { color: var(--leaf-light); }
+.nav[data-page='/contact'] :focus-visible { outline-color: var(--leaf-light); }
 .nav a { text-decoration: none; padding: 0.35rem 0; border-bottom: 2px solid transparent; }
-.nav a.active { border-color: var(--ink); }
+.nav a.active { border-color: currentColor; }
 
 .page { padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 5rem; width: 100%; }
 .lead { font-size: 1.375rem; line-height: 1.4; max-width: 36ch; margin-bottom: 2.5rem; }
@@ -58,8 +67,8 @@ p { margin: 0 0 1rem; }
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: var(--ink); opacity: calc(var(--covered, 0) * 0.55);
 }
-.sheet.light { background: #fcf3f4; }
-.sheet.deep { background: #e9b9c4; }
+.sheet.light { background: var(--paper); }
+.sheet.deep { background: var(--sage); }
 .sheet.ink { background: var(--ink); color: var(--pink); }
 .sheet.ink a:hover { color: var(--leaf-light); }
 .sheet.ink button:hover { color: var(--ink); }
@@ -116,9 +125,9 @@ pre { font: 0.9375rem/1.6 var(--mono); white-space: pre-wrap; margin: 0 0 1.5rem
 .row { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 0.25rem 2rem; align-items: baseline; padding: 1.25rem 0; text-decoration: none; transition: background 0.15s, padding 0.15s; }
 .row.two { grid-template-columns: 1fr 1fr; }
 .row h3 { font-size: 1.75rem; line-height: 1.1; font-weight: 600; font-stretch: 88%; margin: 0; }
-.row:hover, .row:focus-visible { background: var(--ink); color: var(--pink); padding-inline: 1rem; }
+.row:hover, .row:focus-visible { background: var(--pink); color: var(--ink); padding-inline: 1rem; }
+.deep .row:hover, .deep .row:focus-visible { background: var(--leaf); color: var(--paper); }
 .row small { display: block; font: 600 1.25rem/1.3 var(--display); color: var(--leaf); }
-.row:hover small, .row:focus-visible small { color: var(--leaf-light); }
 .result { font-size: 0.9375rem; }
 
 .offduty { padding-top: 0; }
@@ -130,8 +139,10 @@ pre { font: 0.9375rem/1.6 var(--mono); white-space: pre-wrap; margin: 0 0 1.5rem
 .collab img { width: 120px; height: auto; flex: none; }
 .facts-list { border-top: 2px solid var(--ink); }
 .facts-list details { margin: 0; border-bottom: 1px solid var(--ink); }
+.facts-list details { transition: background 0.25s, padding 0.25s; }
+.facts-list details:hover { background: var(--pink); padding-inline: 1rem; }
+.facts-list details[open] { background: var(--sage); padding-inline: 1rem; }
 .facts-list summary { padding: 0.9rem 0; }
-.facts-list summary:hover { color: var(--leaf); }
 
 details { margin-top: 3rem; }
 summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
@@ -147,7 +158,7 @@ button[aria-pressed='true'] { background: var(--ink); color: var(--pink); border
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
 .split > * { min-width: 0; }
-.demo { background: #fbeff1; padding: clamp(1.25rem, 3vw, 2rem); }
+.demo { background: var(--paper); padding: clamp(1.25rem, 3vw, 2rem); }
 .demo h2 { margin: 0 0 1rem; }
 .demo label { font-size: 0.9375rem; font-weight: 600; }
 textarea { width: 100%; display: block; margin-top: 0.35rem; font-family: inherit; font-size: 1rem; line-height: 1.5; color: inherit; background: #fff; border: 1px solid var(--ink); border-radius: 3px; padding: 0.6rem 0.75rem; resize: vertical; }

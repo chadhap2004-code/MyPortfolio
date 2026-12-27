@@ -74,11 +74,10 @@ export const projects = [
 // Shown on the home page. Add more as ['question', 'answer'].
 export const funFacts = [
   ['Was I always this talkative?', 'No. Before college I was a proper introvert. People who knew me back then get a surprise when I’m the one who starts talking.'],
-  ['What do I never skip?', 'Skincare. I love doing it. For me confidence starts with yourself: you have to believe in you first.'],
+  ['What do I do just for me?', 'Skincare and dressing up. I love both. For me confidence starts with yourself: you have to believe in you first.'],
   ['What do I watch?', 'Bollywood. I love the movies, and I’m a huge fan.'],
   ['Can I dance?', 'I love dancing. I’m not good at it. I do it anyway.'],
   ['Café or street food?', 'Street food, every time.'],
-  ['Why is this site pink and black?', 'I matched it to the sweatshirt in my photo. The lettering too.'],
 ]
 
 // Like counts are from December 2026.

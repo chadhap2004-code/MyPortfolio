@@ -33,7 +33,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <nav className="nav" aria-label="Main">
+      <nav className="nav" data-page={isMain ? pathname : undefined} aria-label="Main">
         {pages.map(([to, label]) => (
           <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>
         ))}
