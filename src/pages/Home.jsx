@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import photo from '../assets/palak.png'
+import AskMe from '../component/AskMe.jsx'
 import Motto from '../component/Motto.jsx'
 import { links } from '../data/content.js'
 
@@ -19,6 +20,7 @@ export default function Home() {
           <Link to="/contact">Contact</Link>
         </p>
       </div>
+      <AskMe />
     </header>
   )
 }

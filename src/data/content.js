@@ -88,6 +88,23 @@ export const reels = [
 
 export const collab = 'https://www.instagram.com/reel/DZMcEX2BhnQ/'
 
+// The questions on the home page. `link` is optional.
+export const askMe = [
+  {
+    question: 'Best at?',
+    answer: 'Taking an idea all the way to a working app.',
+  },
+  {
+    question: 'Looking for?',
+    answer: 'An SDE or AI/ML role.',
+  },
+  {
+    question: 'Favourite project?',
+    answer: 'OffGrid Onco, a search tool for cancer research. It’s the one that made me enjoy AI.',
+    link: '/projects/offgrid-onco',
+  },
+]
+
 // Shown in About (latest five) and on /learning (all), one per day in order. Add the next day at the end: ['Topic', 'What it is'].
 export const studying = [
   ['Agentic AI', 'A model that doesn’t just answer. It plans steps, uses tools and checks what happened before the next step.'],

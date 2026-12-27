@@ -1,30 +1,30 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-const LINE = 'Trying to be the best person I can, a little more every day.'
-const DAYS = 10
+const STEPS = 9
 
-// Each tap is a day: the line gets a little bolder and wider until day 10.
-const look = (day) => {
-  const t = (day - 1) / (DAYS - 1)
+const look = (step) => {
+  const t = step / STEPS
   return { fontWeight: Math.round(250 + t * 600), fontStretch: `${Math.round(75 + t * 40)}%` }
 }
 
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const line = <>Trying to be the best person I can, <u>a little more</u> every day.</>
+
+// The line grows bolder and wider by itself when the page opens. Tap to see it again.
 export default function Motto() {
-  const [day, setDay] = useState(1)
-  const done = day === DAYS
+  const [step, setStep] = useState(() => (calm() ? STEPS : 0))
+
+  useEffect(() => {
+    if (step === STEPS) return
+    const timer = setTimeout(() => setStep(step + 1), step === 0 ? 600 : 220)
+    return () => clearTimeout(timer)
+  }, [step])
 
   return (
-    <div className="motto">
-      <button onClick={() => setDay(done ? 1 : day + 1)}>
-        <span style={look(day)}>{LINE}</span>
-        {/* Holds space for the biggest version so nothing below moves */}
-        <span className="ghost" style={look(DAYS)} aria-hidden="true">{LINE}</span>
-      </button>
-      <p aria-live="polite">
-        {day === 1 && 'Day 1. Tap the line.'}
-        {day > 1 && !done && `Day ${day}`}
-        {done && `Day ${DAYS}. A little every day adds up.`}
-      </p>
-    </div>
+    <button className="motto" onClick={() => setStep(calm() ? STEPS : 0)}>
+      <span style={look(step)}>{line}</span>
+      {/* Holds space for the biggest version so nothing below moves */}
+      <span className="ghost" style={look(STEPS)} aria-hidden="true">{line}</span>
+    </button>
   )
 }
